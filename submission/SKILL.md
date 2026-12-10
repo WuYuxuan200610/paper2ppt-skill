@@ -103,6 +103,20 @@ python3 "$SKILL_DIR/scripts/check_evidence.py" --outline work/outline.json \
 64 次请求 / 900 秒 / 单响应 ≤16384 tokens。尽早保存部分成品并增量改进；脚本仅依赖 Python3
 标准库 + （如有）pymupdf/python-pptx，缺失时走降级路径并如实记录。
 
+## 页级金标准与对照留痕（评分可核验性 / 增益证据 / 生态复用的落点）
+
+1. **页级金标准**：每案例必产出 `work/gold_pages.json`，结构：
+   `[{"page":1,"claim":"一页一句主张","kind":"title|question|method|evidence|conclusion|limitation",
+     "evidence":[{"type":"figure|table|section|data","ref":"Fig. 3","location":"p.7 §2.3",
+                  "values":["…"],"unit_notes":"…"}],
+     "notes":"过渡/强调/被问时的补充证据","template":"版式与槽位说明"}]`
+   - 页级金标准是"他人逐页核对并复跑"的依据；`evidence.ref` 必须与论文实际编号一致；
+   - 每页 evidence 必须指向论文图/表/章节/数据（不依据文件名臆断）；
+2. **对照留痕**：每案例必产出 `work/ab_record.md`，逐页记录本稿相对"基础做法"的修正动作，
+   格式：`| 页 | 基础做法的典型问题 | 本稿处置 |`（如：Fig.3 引用修正 / n=328 数值保留 /
+   页脚模板继承 / 溢出处置）；逐页条目仅记本稿真实处置，不夸大。
+3. 金标准与对照记录路径连同输入 SHA、工具版本、版本记录一并写入 `result.json.evidence`。
+
 ## 边界（不处理）
 
 - 不做论文精读结论生成、不做科研绘图美化、不做学术写作润色（相邻课题的产物只能作为输入）；
