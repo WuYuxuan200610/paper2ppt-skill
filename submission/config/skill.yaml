@@ -1,0 +1,21 @@
+# paper2ppt 配置（默认值；task.md/case.json 优先）
+ppt:
+  slides_target: 12          # 默认页数上限（以 case 为准）
+  minutes: 15                # 汇报时长
+  audience: "research group" # 研究对象/领域
+  one_claim_per_page: true
+  bullets_max: 4             # 单页要点上限
+  bullet_words_max: 15       # 单条要点词数上限
+output:
+  result_json: /app/output/result.json
+  deck: /app/output/presentation.pptx
+  preview_pdf: /app/output/preview.pdf
+  preview_png: /app/output/preview.png
+  work: /app/work
+check:
+  notes_overlap_max: 0.40    # 备注与页面文字 n-gram 重叠上限
+  values_required: true      # 页面出现的数值必须能在原文定位
+template:
+  preserve_theme: true       # 不覆盖模板主题/页脚/页码
+  overflow_policy: "wrap-lines | split-page | citation-jump"
+evidence_map: pages.json     # 页级证据映射文件名
